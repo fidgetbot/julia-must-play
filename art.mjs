@@ -1,5 +1,4 @@
-import {col,row,door,step,origin,interval,legal,tiles} from './game.mjs'
-
+import {col,row,door,interval,tiles,preview,hasStar,destination} from './game.mjs'
 const ink='#482944', wood='#a2574e', cream='#fff5d4'
 const palette={
   x:ink,b:'#7c4138',h:'#a75838',l:'#d87c42',s:'#ffb583',f:'#ffdaab',p:'#ff8b85',
@@ -241,50 +240,76 @@ function shadow(c,x,y){
   rect(c,x-8,y,17,3,'#40747270')
   rect(c,x-6,y-1,13,1,'#40747270')
 }
-export function render(c,g,slot,t){
+function line(c,a,b,color,dashed=false){
+  const dx=X(b)-X(a),dy=Y(b)-Y(a)
+  for(let j=0;j<28;j++){
+    if(dashed&&j%7>=4)continue
+    rect(c,X(a)+j*dx/28-1,Y(a)+j*dy/28-1,3,3,color)
+  }
+}
+function flag(c,i,bad){
+  const x=X(i),y=Y(i)
+  if(bad){
+    for(let j=-4;j<=4;j++)for(const sign of [-1,1])
+      rect(c,x+j-1,y+j*sign-1,3,3,'#ff5269')
+  }else{
+    sprite(c,['xxxxxxxxx','xrRRRRRx.','xwRPRRx..','xwRRRRRx.','xxxxxxxxx','xwx......','xwx......','xwx......','xwx......','xxx......'],x+3,y-13)
+  }
+}
+export function render(c,g,slot,t,plan){
   c.drawImage(background,0,0)
-  const active=g.active?.tile,queued=g.next?.tile
   const bounce=Math.floor(Math.sin(t*4)*1.2)
-  if(slot!==null){
-    for(const i of tiles){
-      const x=X(i)-14,y=Y(i)-14
-      if(legal(g,slot,i)){
-        rect(c,x+1,y+1,26,26,'#fff9b8a8')
-        for(const dx of [1,22])for(const dy of [1,22]){
-          rect(c,x+dx,y+(dy===1?1:26),5,1,'#fffde1')
-          rect(c,x+(dx===1?1:26),y+dy,1,5,'#fffde1')
-        }
-      }else if(i!==origin(g))rect(c,x,y,28,28,'#30476449')
+  const selected=slot!==null && g.phase==='choose'
+  if(selected)for(const i of tiles){
+    const x=X(i)-14,y=Y(i)-14
+    const option=preview(g,slot,i)
+    if(option){
+      const bad=option.end===door
+      rect(c,x+1,y+1,26,26,bad?'#ffa095':'#fff5ad')
+      for(const dx of [1,22])for(const dy of [1,22]){
+        rect(c,x+dx,y+(dy===1?1:26),5,1,ink)
+        rect(c,x+(dx===1?1:26),y+dy,1,5,ink)
+      }
+    }else if(i!==g.at)rect(c,x,y,28,28,'#30476449')
+  }
+  if(plan){
+    let prev=g.at
+    for(const i of plan.path){
+      rect(c,X(i)-12,Y(i)-12,25,25,'#ffda67')
+      line(c,prev,i,'#a25230')
+      prev=i
+    }
+    for(const i of plan.drift){
+      line(c,prev,i,'#e03c64',true)
+      prev=i
     }
   }
-  for(const i of g.stars){
-    if(i===active||i===queued)continue
-    const x=X(i),y=Y(i)
-    if(i===g.at){sparkle(c,x+11,y-8+bounce,'#fff165');continue}
-    star(c,x,y+bounce)
-    if(Math.sin(t*5+i)>0)sparkle(c,x+8,y-6,cream)
+  const next=destination(g)
+  const moving=next!==g.at
+  const f=moving?Math.min(g.elapsed/interval(g),1):0
+  const x=Math.round(X(g.at)+(X(next)-X(g.at))*f)
+  const y=Math.round(Y(g.at)+(Y(next)-Y(g.at))*f)
+  const playing=g.phase==='play'
+  if(g.phase==='chase'){
+    const i=g.active.tile
+    shadow(c,X(i),Y(i)+7);toy(c,g.active.type,X(i),Y(i))
   }
-  for(const item of [g.active,g.next]){
-    if(!item || (item===g.active && g.phase==='playing'))continue
-    const x=X(item.tile),y=Y(item.tile)
-    shadow(c,x,y+7);toy(c,item.type,x,y-1)
-    if(item.star)sparkle(c,x+8,y-9,'#fff')
-    if(item===g.next)rect(c,x-4,y+11,9,1,ink)
+  for(const i of tiles){
+    if(!hasStar(g,i))continue
+    const overlap=(i===g.at || (g.phase==='chase'&&i===g.active.tile))
+    const sx=X(i)+(overlap?-8:0),sy=Y(i)+(overlap?-8:0)
+    if(!overlap)star(c,sx,sy+bounce)
+    if(plan?.path.includes(i)||Math.sin(t*5+i)>0)sparkle(c,sx+8,sy-6,cream)
   }
-  const moving=['walking','leaving'].includes(g.phase)
-  const next=moving?step(g.at,active??door):g.at
-  const f=moving?Math.min(g.elapsed/interval(g)*1.25,1):0
-  let x=Math.round(X(g.at)+(X(next)-X(g.at))*f),y=Math.round(Y(g.at)+(Y(next)-Y(g.at))*f)
   shadow(c,x,y+10)
-  const playing=g.phase==='playing'
-  const hop=moving?Math.abs(Math.sin(f*Math.PI*2))*3:playing?Math.abs(Math.sin(t*7))*2:Math.sin(t*3)*.7
+  const hop=moving?Math.abs(Math.sin(f*Math.PI))*3:playing?Math.abs(Math.sin(t*7))*2:Math.sin(t*3)*.7
   julia(c,x,Math.round(y+11-hop),moving?(f>.5?1:-1):0,t%3.4<.14,playing)
   if(playing){
     toy(c,g.active.type,x+7,y+5+bounce)
-    rect(c,x-11,y-16,23,4,ink);rect(c,x-10,y-15,Math.ceil(21*(1-g.elapsed/interval(g))),2,'#ffdd63')
-    sprite(c,['.rr.rr.','rPRRRRr','rRRRRRr','.rRRRr.','..rRr..','...r...'],x-13,y-23+bounce)
+    sprite(c,['.rr.rr.','rPRRRRr','rRRRRRr','.rRRRr.','..rRr..','...r...'],x-13,y-21+bounce)
   }
-  if(g.phase==='leaving'){
-    rect(c,x-1,y-22+bounce,3,6,'#d33350');rect(c,x-1,y-15+bounce,3,2,'#d33350')
-  }
+  if(hasStar(g,g.at))star(c,X(g.at)-9,Y(g.at)-9)
+  if(g.phase==='chase'&&hasStar(g,g.active.tile))star(c,X(g.active.tile)-8,Y(g.active.tile)-8)
+  const end=plan?.end??g.active?.end
+  if(end!==undefined)flag(c,end,end===door)
 }

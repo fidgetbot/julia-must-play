@@ -1,11 +1,13 @@
 # Julia Must Play!
 
-[Play on your phone](https://fidgetbot.github.io/julia-must-play/) · [Game design and tuning notes](SPEC.md)
+[Play on your phone](https://fidgetbot.github.io/julia-must-play/) · [Rules and design notes](SPEC.md)
 
-One minute, eight toys and a toddler with her eye on the door.
+Ten stars, seven turns, and one toddler with her eye on the door.
 
-Tap a toy, then a lit square on the rug. Julia walks one square per second, then plays for the time on the card. Stars add two seconds. Set up the next toy while she’s busy, or let her wander a little and lure her back at the last moment.
+Tap a toy and a lit square to preview a route. Julia collects every star on the gold path, then wanders toward the door. The pink flag shows where she’ll stop. Tap **Play** to commit. Each toy sits out the following turn.
 
-A standalone HTML, CSS and JavaScript game. No install, tracking, build step or third-party requests. Serve the root with any static HTTP server (e.g. `python3 -m http.server 8000`) and open localhost:8000. Run the rules tests with `node --test game.test.mjs`.
+Try for a long sweep with the ball, or use Teddy to keep Julia in position. Every room has a solution. Retry to tackle the same room again.
+
+Static HTML, CSS and JavaScript. No install, tracking, build step or third-party requests. Serve the root with any static HTTP server (e.g. `python3 -m http.server 8000`) and open localhost:8000. Run the current rules tests with `node --test puzzle.test.mjs`.
 
 Original canvas pixel artwork. Jersey 10 and Nunito are bundled under the SIL Open Font License; see [Jersey](fonts/jersey-OFL.txt) and [Nunito](fonts/nunito-OFL.txt).
