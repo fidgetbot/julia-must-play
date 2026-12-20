@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#302546">
+<title>Julia Must Play</title>
+<meta name="description" content="Eight toys. One curious toddler. Can you keep Julia playing for a minute?">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1><span>Julia</span> Must Play<span>!</span></h1>
+    <button id="sound" class="square" aria-label="Turn sound on"></button>
+    <button id="pause" class="square" aria-label="Pause or view rules"><i></i><i></i></button>
+  </header>
+  <section id="clock" aria-label="Time left">
+    <canvas id="sun" width="17" height="17"></canvas>
+    <div class="track"><div id="fill"></div></div><b id="time">1:00</b>
+  </section>
+  <div id="room">
+    <canvas id="scene" width="180" height="200" aria-label="Julia’s playroom. The door is at the top."></canvas>
+    <div id="grid" role="group" aria-label="Play rug"></div>
+  </div>
+  <div id="status" role="status"></div>
+  <div id="rack"><b id="count"></b><span><canvas id="star" width="13" height="13"></canvas> Star spot <strong>+2s</strong></span></div>
+  <section id="hand" aria-label="Toy cards"></section>
+  <footer>Keep Julia inside for <strong>60 seconds</strong> with <strong>8 toys</strong>.</footer>
+</main>
+<dialog aria-labelledby="headline">
+  <div id="popup">
+    <canvas width="32" height="32" id="portrait"></canvas>
+    <h2 id="headline"></h2><div id="details"></div>
+    <button id="resume">Resume</button><button id="reset">Start over</button>
+  </div>
+</dialog>
+<script type="module" src="./app.mjs"></script>
+</body></html>

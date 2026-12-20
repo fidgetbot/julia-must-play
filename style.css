@@ -1,0 +1,53 @@
+@font-face{font-family:Jersey;src:url(fonts/jersey.ttf)}
+@font-face{font-family:Nunito;src:url(fonts/nunito.ttf);font-weight:200 1000}
+*{box-sizing:border-box}
+:root{--ink:#3c2546;--milk:#fff2d4;--gold:#ffda67;--pink:#ffa999}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;color:var(--milk);background-color:#302546;background-image:radial-gradient(#695278 1px,transparent 1.4px),radial-gradient(#554060 1px,transparent 1.4px),radial-gradient(ellipse at 50% 40%,#56416a,transparent 75%);background-position:0 0,17px 17px,0 0;background-size:34px 34px,34px 34px,cover;font:800 16px Nunito,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;padding:max(6px,env(safe-area-inset-top)) 0 max(6px,env(safe-area-inset-bottom))}
+main{width:min(94vw, 49dvh, 480px);container-type:inline-size;display:grid;gap:min(1.6vw,.8dvh,8px)}
+header,#clock,#rack,#rack span,#status,button{display:flex;align-items:center}
+header{gap:2.4cqw}
+h1,h2,b,.card-name,#popup button{font:normal 8cqw/1 Jersey,monospace;margin:0}
+h1{font-size:11.2cqw;flex:1;white-space:nowrap;text-shadow:0 1cqw #1d1433}
+h1 span{color:var(--pink)}h1 span:last-child{color:var(--gold)}
+button{font:inherit;color:var(--ink);justify-content:center;cursor:pointer;touch-action:manipulation;padding:0;border:0;background:transparent}
+button:focus-visible{outline:3px solid white;outline-offset:2px}
+.square{width:10.7cqw;height:10.7cqw;background:#634e79;box-shadow:inset 0 .8cqw #85689a,0 1cqw #211631;border-radius:2.4cqw;gap:1cqw}
+.square:active,#popup button:active{transform:translateY(2px)}
+.square i{width:1.25cqw;height:4.4cqw;background:var(--milk)}
+.square svg{width:6cqw;fill:var(--milk)}
+#clock{gap:2cqw;height:7cqw}
+canvas{image-rendering:pixelated;display:block}
+#sun{width:7cqw}
+.track{flex:1;border-radius:5px;background:#261936;padding:.9cqw;box-shadow:0 .5cqw #78598b}
+#fill{background:repeating-linear-gradient(90deg,transparent 0 6.8cqw,#52364f44 6.8cqw 7.5cqw),linear-gradient(#fff0a2 25%,#ffcf61 25% 75%,#f59954 75%);height:3.3cqw;border-radius:2px;transform-origin:left}
+#time{font-size:7.5cqw;width:13cqw;text-align:right;font-variant-numeric:tabular-nums}
+#room{position:relative;filter:drop-shadow(0 1cqw #211530)}
+#scene{width:100%}
+#grid{position:absolute;inset:22.5% 11.1111% 7.5%;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr)}
+#grid button:focus-visible{outline-offset:-4px}
+#grid button:disabled{cursor:default}
+#status{height:8.4cqw;justify-content:center;font-size:4.4cqw;line-height:1.1;text-align:center;color:var(--gold)}
+#rack{justify-content:space-between;margin:0 1cqw .8cqw}
+#count{font-size:6.6cqw}
+#rack span{font-size:3.9cqw;gap:1cqw}
+#star{width:5cqw}strong{color:var(--gold)}
+#hand{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5cqw}
+.card{height:34cqw;flex-direction:column;border-radius:3cqw;background:var(--milk);border:.9cqw solid #2a183b;box-shadow:0 1.1cqw #20152e,inset 0 -1cqw #e8b58c;transition:transform .13s}
+.card canvas{width:90%;height:16cqw;object-fit:contain;background:var(--tint);border-radius:1.8cqw}
+.card-name{font-size:7.4cqw;line-height:1.03}
+.stats{font-size:3.7cqw;font-weight:1000}
+.card[aria-pressed=true]{transform:translateY(-1.7cqw);border-color:#ffdb58;box-shadow:0 1cqw #ac5b36,0 0 0 .7cqw #382043}
+.card:disabled{opacity:.63;cursor:default}
+.card.empty{background:#493859;box-shadow:none;border:2px dashed #836b90;color:#ab94b8;font:7cqw Jersey}
+footer{font-size:3.85cqw;color:#e3d6ee;text-align:center;margin-top:1.4cqw}
+dialog{color:var(--ink);background:var(--milk);border:4px solid #2a183b;border-radius:20px;width:min(88vw,360px);padding:22px;box-shadow:0 6px #251634,inset 0 -5px #f5c691;text-align:center}
+dialog::backdrop{background:#1e1335b8}
+#portrait{width:90px;margin:auto}
+h2{font-size:42px}
+#details{font-size:16px;line-height:1.4;margin:12px 0 18px}
+#details p{margin:8px 0}
+#popup button{background:#ffac90;border:3px solid var(--ink);box-shadow:0 3px var(--ink);border-radius:12px;font-size:28px;width:100%;padding:7px;margin-top:12px}
+#popup #reset{background:#ffdf75}
+[hidden]{display:none!important}
+@media(max-height:680px) and (orientation:portrait){main{width:min(94vw,52dvh);gap:3px}footer{display:none}}
+@media(orientation:landscape) and (max-height:600px){main{width:min(92vw,78dvh);gap:3px}}
