@@ -18,18 +18,18 @@ function sprite(c,lines,x,y){
   })
 }
 const hair=[
- '...xxx.........xxx...',
- '..xlhhxx.....xxhhlx..',
- '.xlhhbbrxxxxx rbhhlx.',
- '.xhhbrRrhhhhh rRrbhhx.',
- '.xbbxPrhhllhhhrP xbbx.',
- '..xxbhhhlhhhhhbbxx..',
- '...xhhhhhbhhhhhhbx...',
- '...xhhbbffbhbbhhbx...',
- '...xbbfffffff fbbbx...',
- '..xsbfWxfffffWxfbsx..',
- '..xsffxxfffffxxffsx..',
- '...xfppfffbfffppfx...',
+ '........xxxx.........',
+ '....xxxxhllhxxxx.....',
+ '...xhlhhhlbhhhlhx....',
+ '..xhlbhbbhhbhblhxx...',
+ '.xxhhhbhllhbhhhbhlx..',
+ 'xhlhbbhlhbhhbbhlbhhx.',
+ 'xlhbhhhbbhhbhhhbhbbx.',
+ '.xhhbbbfbbhbffbbhhx..',
+ 'xhlbbffffbbffffbbhlx.',
+ 'xbhsbfWxfffffWxfbshx.',
+ '.xbsffxxfffffxxffsbx.',
+ '..xxfppfffbfffppfxx..',
  '....xsfffxrxffffx....',
  '.....xxsfffffsxx.....'
 ].map(s=>s.replaceAll(' ',''))
